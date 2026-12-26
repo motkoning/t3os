@@ -96,6 +96,13 @@ class DesktopMcpTests(unittest.TestCase):
             mock.call("xdotool", "mousemove", "20", "30", "click", "--repeat", "1", "3"),
             mock.call(sys.executable, "-IS", str(SERVER.with_name("wait_button.py")), "3", timeout=15)])
 
+        def new_screen(*args, **kwargs):  # the old one died after the click
+            if args[0] == sys.executable:
+                server.notices.append("Your old screen is gone.")
+
+        with mock.patch.object(server, "run", side_effect=new_screen):
+            self.assertEqual(server.click(20, 30), "ok\nYour old screen is gone.")
+
     def test_text_outside_ascii_gets_its_own_keys_before_it_is_typed(self):
         server = load_server()
         server.SHARED_DISPLAY = None

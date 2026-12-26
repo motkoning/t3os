@@ -337,7 +337,7 @@ def click(x: int, y: int, button: str = "left", count: int = 1) -> str:
             BUTTONS[button], timeout=15)
     except subprocess.TimeoutExpired:
         raise RuntimeError("The click did not arrive within 15 seconds. Check the focus before you type.") from None
-    return reply
+    return told(reply)  # the check makes a new screen if this one died
 
 
 @tool
